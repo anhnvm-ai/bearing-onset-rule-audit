@@ -575,7 +575,7 @@ def table_rules() -> str:
     group = None
     for grp, rule, ind, cond in RULE_ROWS:
         if grp != group:
-            lines.append(rf"\multicolumn{{{NCOL_RULES}}}{{@{{}}l}}{{\textbf{{{grp}}}}} \\")
+            lines.append(rf"\multicolumn{{{NCOL_RULES}}}{{@{{}}l}}{{{grp}}} \\")   # plain, as the IEEE table style
             group = grp
         if rule in CANONICAL_DESIGN:
             v = far[CANONICAL_DESIGN[rule]]

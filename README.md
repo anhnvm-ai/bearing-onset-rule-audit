@@ -7,7 +7,7 @@ Code and derived data for the article
 Run-to-failure bearing datasets record no degradation onset, so an onset rule creates one. This repository holds the
 onsets that ten published rules and 67 rule designs place on 33 trajectories from four public datasets,
 the labels and remaining-useful-life (RUL) targets derived from them, and the code that produced every number, table
-and figure of the article and its supplementary material. Release 1.2.0 accompanies the resubmitted manuscript.
+and figure of the article and its supplementary material. Release 1.2.1 accompanies the resubmitted manuscript.
 
 ## What is here
 
@@ -18,7 +18,7 @@ bearing-onset-rule-audit/
   LICENSE-DATA      CC BY 4.0, for everything under data/, plan/ and results/
   CITATION.cff      how to cite this repository
   MANIFEST.csv      every file with its size and SHA-256
-  code/             75 analysis scripts, a 15-module library and the pipeline map (code/README.md)
+  code/             76 analysis scripts, a 15-module library and the pipeline map (code/README.md)
   data/             the derived data (11 files); no raw dataset is redistributed (data/README.md)
   plan/             the pre-specified analysis plan, its SHA-256 at locking, and its amendments
   results/tables/   167 result tables
@@ -31,14 +31,15 @@ bearing-onset-rule-audit/
 
 Each script writes the result tables named after it (`j60_*` by `J60_*.py`, and so on). The writer of each table is
 shown in brackets. `J66_resub_export_numbers.py` writes every number of the article as a LaTeX macro whose comment
-names the table it comes from, and writes the rows of every data table; `J67_resub_figures.py` draws the figures
-of the article and two figures of its supplementary material.
+names the table it comes from, and writes the rows of every data table; `J67_resub_figures.py` draws the data
+figures of the article and two figures of its supplementary material, and `J73_fig1_framework_3d.py` draws Fig. 1,
+a schematic.
 
 ### Article
 
 | Item | What | Script | Result tables |
 |---|---|---|---|
-| Fig. 1 | Framework of the study (schematic) | `J67_resub_figures.py` | none (schematic) |
+| Fig. 1 | Framework of the study (schematic) | `J73_fig1_framework_3d.py` | none (schematic) |
 | Table 2 | Datasets and trajectories | `J66_resub_export_numbers.py` (numbers) | the tables named in the comments of the exported macro file |
 | Table 3 | Rules, baseline protocols and onset scaling | `J66_resub_export_numbers.py` | `j61_design_far` (J61), `j61_calibration` (J61), `j60_protocol_curve` (J60) |
 | Fig. 2 | Detector-minus-chart gap per protocol | `J67_resub_figures.py` | `j60_gap` (J60), `j61_matched_gap` (J61) |
@@ -143,6 +144,7 @@ python scripts/J71_fixed_scoring_set.py
 python scripts/J72_constant_reference.py
 python scripts/J66_resub_export_numbers.py
 python scripts/J67_resub_figures.py
+python scripts/J73_fig1_framework_3d.py
 ```
 
 These steps read only the derived data and result tables released here; J62 needs `torch` for its GRU and TCN models
@@ -166,7 +168,7 @@ of their own providers; `data/README.md` names each source.
 
 Cite the article and this repository:
 
-> Anh Nguyen Vu Minh, Cao-Phuc Ha, Nguyen Le Thai, Huu-Tho Nguyen and Phu-Nguyen Le, "bearing-onset-rule-audit: code and derived data, release 1.2.0," https://github.com/anhnvm-ai/bearing-onset-rule-audit, 2026.
+> Anh Nguyen Vu Minh, Cao-Phuc Ha, Nguyen Le Thai, Huu-Tho Nguyen and Phu-Nguyen Le, "bearing-onset-rule-audit: code and derived data, release 1.2.1," https://github.com/anhnvm-ai/bearing-onset-rule-audit, 2026.
 
 ## Versions
 
@@ -175,4 +177,5 @@ Cite the article and this repository:
 | 1.0.0 | 2026-10-02 | Code and derived data of the first submission |
 | 1.1.0 | 2026-10-26 | Adds the analyses of the resubmission (J57-J69), their logs, the pre-specified plan and the figures of the resubmitted paper |
 | 1.1.1 | 2026-10-26 | Amendment A8: adds the supplementary tables of the planned secondary outputs (C-rank reversals, rank agreement, Spearman correlations, simulation delays, median run lengths), Fig. 6 in two rows, and the map of the final supplementary numbering; no result table changed |
-| 1.2.0 | 2026-10-29 | Cited by the resubmission (amendment A9): adds the calibration validated on independent null series (J70), the fixed scoring set, the alignment of training and scored records and the reversal test with the elapsed record count (J71), constant predictions on each scoring set (J72), amendments A9 to A11, and the figures and map of the shortened manuscript; no earlier result table changed |
+| 1.2.0 | 2026-10-29 | Amendment A9: adds the calibration validated on independent null series (J70), the fixed scoring set, the alignment of training and scored records and the reversal test with the elapsed record count (J71), constant predictions on each scoring set (J72), amendments A9 to A11, and the figures and map of the shortened manuscript; no earlier result table changed |
+| 1.2.1 | 2026-12-02 | Cited by the resubmission: Fig. 1 redrawn as a three-dimensional schematic (J73), and the group labels of the rules table printed without bold type (J66); no analysis, result table or number changed |

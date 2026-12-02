@@ -1,6 +1,9 @@
-"""J68 -- build release v1.2.0 of the repository bearing-onset-rule-audit (resubmission of Access-2026-51094).
+"""J68 -- build release v1.2.1 of the repository bearing-onset-rule-audit (resubmission of Access-2026-51094).
 
-v1.2.0 (amendment A9) supersedes v1.1.1: it adds J70 (the matched false-alarm calibration validated on independent
+v1.2.1 supersedes v1.2.0 and is the release the resubmitted manuscript cites: it adds J73, which draws Fig. 1 of the
+manuscript as a three-dimensional schematic (fig1_framework_v2), and J66 prints the group labels of the rules table
+without bold type. No analysis, result table or number changed, so no amendment records it.
+v1.2.0 (amendment A9) superseded v1.1.1: it adds J70 (the matched false-alarm calibration validated on independent
 null series) and J71 (a scoring set that does not depend on the labelers, the alignment of training and scored
 records, and the reversal test with the elapsed record count as input), J72 (the error of constant predictions on each
 scoring set), their result tables and run logs, amendments A9 to A11, and the figures and README map of the shortened
@@ -76,7 +79,7 @@ ROOT = Path(__file__).resolve().parents[1]
 SCRIPTS, SRC = ROOT / "scripts", ROOT / "src"
 TABLES, LOGS = ROOT / "results" / "tables", ROOT / "results" / "logs"
 MS = ROOT / "paper" / "access_resub"          # read to index the release; never released
-VERSION, RELEASED = "1.2.0", "2026-10-29"
+VERSION, RELEASED = "1.2.1", "2026-12-02"
 REPO = "https://github.com/anhnvm-ai/bearing-onset-rule-audit"
 NAME = "bearing-onset-rule-audit"
 TITLE = ("Effect of Onset Rules and Their Implementation on Degradation Labels and Remaining-Useful-Life "
@@ -110,7 +113,7 @@ TEMPLATE_IMAGES = {"bullet.png", "logo.png", "notaglinelogo.png"}
 FIG_SCRIPT = {"fig2_onset_matrix_column": "J14_journal_figures.py", "fig8_design_sweep": "J25_reviewer_figures.py",
               "fig3_shift_at_alarm": "J21_fig_shift.py", "fig6_label_agreement": "J25_reviewer_figures.py",
               "fig7_rank_heatmap": "J25_reviewer_figures.py", "fig5_convention_grid": "J14_journal_figures.py",
-              "j60_warmup_first100": "J60_baseline_protocols.py"}
+              "j60_warmup_first100": "J60_baseline_protocols.py", "fig1_framework_v2": "J73_fig1_framework_3d.py"}
 # Short descriptions of the main paper's tables and figures, by label.
 MAIN_ITEMS = {"tab:datasets": "Datasets and trajectories", "tab:rules": "Rules, baseline protocols and onset scaling",
               "tab:nonfiring": "Treatment and weighting of non-firing trajectories",
@@ -144,13 +147,16 @@ PIPELINE_NEW = [  # step, what it does, script, needs
      "J66_resub_export_numbers.py", "derived"),
     ("32", "The figures of the resubmitted paper and two of its supplementary material (writes into "
            "paper/access_resub/figures/)", "J67_resub_figures.py", "derived"),
-    ("33", "This release", "J68_make_release_v110.py", "derived"),
+    ("33", "Fig. 1 of the resubmitted paper, a three-dimensional schematic (writes into paper/access_resub/figures/)",
+     "J73_fig1_framework_3d.py", "derived"),
+    ("34", "This release", "J68_make_release_v110.py", "derived"),
 ]
 RUN_ORDER = ["J57_censoring_decomposition.py", "J58_onset_fraction.py", "J59_configurations.py",
              "J60_baseline_protocols.py", "J61_far_calibration.py", "J62_common_reference_rul.py",
              "J63_gradual_simulation.py", "J64_design_parameters.py", "J65_mixed_effects.py",
              "J69_labeler_model_contrast.py", "J70_far_validation.py", "J71_fixed_scoring_set.py",
-             "J72_constant_reference.py", "J66_resub_export_numbers.py", "J67_resub_figures.py"]
+             "J72_constant_reference.py", "J66_resub_export_numbers.py", "J67_resub_figures.py",
+             "J73_fig1_framework_3d.py"]
 
 
 def load(name: str):
@@ -286,7 +292,8 @@ def build_index(released: set[str]) -> tuple[list[dict], list[str], list[str]]:
                                  tables="the tables named in the comments of the exported macro file"))
         else:
             g = e["graphics"][0]
-            rows.append(dict(part="main", item=item, what=what, script="`J67_resub_figures.py`",
+            script = "J67_resub_figures.py" if g in fig67 else FIG_SCRIPT.get(g, "J67_resub_figures.py")
+            rows.append(dict(part="main", item=item, what=what, script=f"`{script}`",
                              tables=tables_cell(fig67.get(g, [])) or "none (schematic)"))
     rows.append(dict(part="main", item="Text", what="Every other number of the paper", script="`J66_resub_export_numbers.py`",
                      tables="the tables named in the comments of the exported macro file"))
@@ -583,8 +590,9 @@ and figure of the article and its supplementary material. Release {VERSION} acco
 
 Each script writes the result tables named after it (`j60_*` by `J60_*.py`, and so on). The writer of each table is
 shown in brackets. `J66_resub_export_numbers.py` writes every number of the article as a LaTeX macro whose comment
-names the table it comes from, and writes the rows of every data table; `J67_resub_figures.py` draws the figures
-of the article and two figures of its supplementary material.
+names the table it comes from, and writes the rows of every data table; `J67_resub_figures.py` draws the data
+figures of the article and two figures of its supplementary material, and `J73_fig1_framework_3d.py` draws Fig. 1,
+a schematic.
 
 ### Article
 
@@ -657,7 +665,8 @@ Cite the article and this repository:
 | 1.0.0 | 2026-10-02 | Code and derived data of the first submission |
 | 1.1.0 | 2026-10-26 | Adds the analyses of the resubmission (J57-J69), their logs, the pre-specified plan and the figures of the resubmitted paper |
 | 1.1.1 | 2026-10-26 | Amendment A8: adds the supplementary tables of the planned secondary outputs (C-rank reversals, rank agreement, Spearman correlations, simulation delays, median run lengths), Fig. 6 in two rows, and the map of the final supplementary numbering; no result table changed |
-| {VERSION} | {RELEASED} | Cited by the resubmission (amendment A9): adds the calibration validated on independent null series (J70), the fixed scoring set, the alignment of training and scored records and the reversal test with the elapsed record count (J71), constant predictions on each scoring set (J72), amendments A9 to A11, and the figures and map of the shortened manuscript; no earlier result table changed |
+| 1.2.0 | 2026-10-29 | Amendment A9: adds the calibration validated on independent null series (J70), the fixed scoring set, the alignment of training and scored records and the reversal test with the elapsed record count (J71), constant predictions on each scoring set (J72), amendments A9 to A11, and the figures and map of the shortened manuscript; no earlier result table changed |
+| {VERSION} | {RELEASED} | Cited by the resubmission: Fig. 1 redrawn as a three-dimensional schematic (J73), and the group labels of the rules table printed without bold type (J66); no analysis, result table or number changed |
 """
 
 
@@ -675,7 +684,7 @@ supplementary material and the logs refer to, so they are kept as they are rathe
 ```
 code/
   make_workspace.py   lays the scripts out so that their relative paths resolve
-  scripts/            the analyses: J3-J49 (first submission) and J57-J72 (resubmission)
+  scripts/            the analyses: J3-J49 (first submission) and J57-J73 (resubmission)
   src/                the library the scripts import (features, metrics, thresholds, splits)
 ```
 

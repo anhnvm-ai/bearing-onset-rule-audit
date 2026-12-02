@@ -1,12 +1,12 @@
 # Code
 
-75 scripts and the 15-module library they import. File names are the ones the article, its
+76 scripts and the 15-module library they import. File names are the ones the article, its
 supplementary material and the logs refer to, so they are kept as they are rather than renumbered.
 
 ```
 code/
   make_workspace.py   lays the scripts out so that their relative paths resolve
-  scripts/            the analyses: J3-J49 (first submission) and J57-J72 (resubmission)
+  scripts/            the analyses: J3-J49 (first submission) and J57-J73 (resubmission)
   src/                the library the scripts import (features, metrics, thresholds, splits)
 ```
 
@@ -58,7 +58,8 @@ into which the exporters write (the manuscript itself is not released).
 | 30 | Amendment A11 (post hoc, descriptive): constant predictions on each scoring set | `J72_constant_reference.py` | this repository |
 | 31 | Every number and table body of the resubmitted paper (writes into paper/access_resub/) | `J66_resub_export_numbers.py` | this repository |
 | 32 | The figures of the resubmitted paper and two of its supplementary material (writes into paper/access_resub/figures/) | `J67_resub_figures.py` | this repository |
-| 33 | This release | `J68_make_release_v110.py` | this repository |
+| 33 | Fig. 1 of the resubmitted paper, a three-dimensional schematic (writes into paper/access_resub/figures/) | `J73_fig1_framework_3d.py` | this repository |
+| 34 | This release | `J68_make_release_v110.py` | this repository |
 
 Steps 01, 02 and 12 read the raw acquisitions; every other step runs from the tables in `results/tables/`.
 
